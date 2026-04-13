@@ -1,0 +1,193 @@
+<!--
+  Copyright © 2026 Mikoo.
+  All rights reserved.
+
+  This website, including its layout, design system, visual style,
+  animations, UI components, liquid-glass aesthetic, space‑tech
+  enhancements (orbit ring animation, starfield overlay, tech grid,
+  satellite icon integration), and all written descriptions are
+  original creative works by Mikoo.
+
+  Unauthorized copying, redistribution, modification, or commercial
+  use of this code or design is prohibited without explicit permission.
+
+  External assets such as the background image remain the property of
+  their respective creators and are used under their applicable licenses.
+-->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mikoo – Liquid Glass Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Modern, crisp, contemporary font -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.35);
+      --glass-border: rgba(255, 255, 255, 0.55);
+      --text-main: #1a1a1a;
+      --text-muted: #4a4a4a;
+      --accent: #3aa6a0; /* default accent */
+      --space-accent: #6A7CFF; /* space-tech accent */
+      --radius-xl: 26px;
+      --blur: 22px;
+      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.18);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background: url("https://images.pexels.com/photos/3131634/pexels-photo-3131634.jpeg") center/cover no-repeat fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    header {
+      margin-bottom: 60px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(34px, 5vw, 48px);
+      font-weight: 600;
+      color: #1a1a1a;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 12px auto 0;
+    }
+
+    .projects-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      margin-top: 32px;
+    }
+
+    /* Frosted glass only on cards */
+    .project-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      cursor: pointer;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.25);
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .project-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      letter-spacing: -0.3px;
+    }
+
+    .project-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .project-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* SPACE-TECH ACCENT FOR ORBITAL COMMAND CENTER */
+    .project-card.orbital .project-link {
+      color: var(--space-accent);
+    }
+
+    .project-card.orbital:hover {
+      background: rgba(255, 255, 255, 0.50);
+      box-shadow: 0 26px 60px rgba(106, 124, 255, 0.25);
+      border-color: rgba(106, 124, 255, 0.45);
+    }
+
+    footer {
+      margin-top: 60px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <header>
+      <h1>My Liquid Glass Creations</h1>
+      <p class="subtitle">
+        A bright, nature‑inspired gallery of the interfaces I’ve crafted — with frosted glass panels floating above the scene.
+      </p>
+    </header>
+
+    <section class="projects-grid">
+      <!-- Aether -->
+      <div class="project-card" onclick="window.open('https://mikyd2003.github.io/MikyD.github.io/', '_blank')">
+        <h3 class="project-title">Aether</h3>
+        <p class="project-subtitle">
+          A premium liquid‑glass weather experience with atmospheric gradients and cinematic forecast visuals.
+        </p>
+        <a class="project-link" href="https://mikyd2003.github.io/MikyD.github.io/" target="_blank">
+          Open Aether →
+        </a>
+      </div>
+
+      <!-- ClarityHub -->
+      <div class="project-card" onclick="window.open('https://mikyd2003.github.io/ClarityHub/', '_blank')">
+        <h3 class="project-title">ClarityHub</h3>
+        <p class="project-subtitle">
+          A glassy productivity dashboard designed for clarity and calm, bringing tasks and focus into one clean cockpit.
+        </p>
+        <a class="project-link" href="https://mikyd2003.github.io/ClarityHub/" target="_blank">
+          Open ClarityHub →
+        </a>
+      </div>
+
+      <!-- Orbital Command Center (with space-tech accent) -->
+      <div class="project-card orbital"
+           onclick="window.open('https://mikyd2003.github.io/OrbitalCommand/', '_blank')">
+        <h3 class="project-title">Orbital Command Center</h3>
+        <p class="project-subtitle">
+          A real‑time command interface for tracking satellites and space objects — blending liquid glass panels with
+          live orbital data and a mission‑control aesthetic.
+        </p>
+        <a class="project-link" href="https://mikyd2003.github.io/OrbitalCommand/" target="_blank">
+          Open Orbital Command Center →
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      More projects coming soon — this is just the beginning.
+    </footer>
+  </main>
+</body>
+</html>
